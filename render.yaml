@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bot-verificacao-discord
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot_verificacao_atualizado.py
+    healthCheckPath: /health
+    envVars:
+      - key: TOKEN
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.11
